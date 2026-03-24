@@ -1,5 +1,7 @@
 """Ollama LLM backend - fully free and local."""
 
+from __future__ import annotations
+
 import ollama as ollama_lib
 
 from sol.llm.base import LLMBackend, Message

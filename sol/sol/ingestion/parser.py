@@ -1,5 +1,7 @@
 """Journal entry parsers for various formats."""
 
+from __future__ import annotations
+
 import json
 import re
 from dataclasses import dataclass, field
@@ -60,8 +62,8 @@ def parse_text_file(path: Path) -> list[JournalEntry]:
 
     # Check if the file contains multiple dated entries (common journal format)
     # Split on date-like headers
-    date_header_pattern = r"(?m)^(?:#{1,3}\s+)?(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4}|(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4})"
-    splits = re.split(f"({date_header_pattern})", content)
+    date_header_pattern = r"^(?:#{1,3}\s+)?(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4}|(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4})"
+    splits = re.split(f"({date_header_pattern})", content, flags=re.MULTILINE)
 
     entries = []
     if len(splits) > 2:

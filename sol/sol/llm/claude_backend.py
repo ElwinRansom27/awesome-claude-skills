@@ -1,5 +1,7 @@
 """Claude API backend - higher quality, requires API key."""
 
+from __future__ import annotations
+
 import os
 
 from sol.llm.base import LLMBackend, Message

@@ -1,5 +1,7 @@
 """ChromaDB-based vector store for journal entries."""
 
+from __future__ import annotations
+
 import hashlib
 from pathlib import Path
 

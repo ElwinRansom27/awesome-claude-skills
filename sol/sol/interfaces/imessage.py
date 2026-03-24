@@ -9,6 +9,8 @@ Requirements:
 - Messages database at ~/Library/Messages/chat.db
 """
 
+from __future__ import annotations
+
 import sqlite3
 import subprocess
 import sys

@@ -203,7 +203,6 @@ def status(ctx):
     from sol.memory.profile import PersonalityProfile
     from sol.llm import get_llm_backend
 
-    vector_store = VectorStore(config)
     prof = PersonalityProfile(config)
 
     backend = config["llm"]["backend"]
@@ -213,12 +212,18 @@ def status(ctx):
     except Exception as e:
         llm_status = f"error: {e}"
 
+    try:
+        vector_store = VectorStore(config)
+        chunk_count = str(vector_store.count())
+    except Exception as e:
+        chunk_count = f"unavailable ({e.__class__.__name__})"
+
     gaps = prof.get_gap_topics()
     gap_text = ", ".join(g.replace("_", " ") for g in gaps) if gaps else "none"
 
     console.print(Panel(
         f"LLM Backend: {backend} ({llm_status})\n"
-        f"Journal chunks: {vector_store.count()}\n"
+        f"Journal chunks: {chunk_count}\n"
         f"Profile gaps: {gap_text}\n"
         f"Interviews done: {len(prof.data.get('interview_history', []))}",
         title="[bold cyan]Sol Status[/bold cyan]",
