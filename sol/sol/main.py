@@ -173,6 +173,63 @@ def web(ctx):
 
 
 @cli.command()
+@click.option("--host", default=None, help="Bind address (default: 0.0.0.0)")
+@click.option("--port", default=None, type=int, help="Port (default: 7860)")
+@click.pass_context
+def serve(ctx, host, port):
+    """Run Sol as an always-on web service (for mini PC / headless).
+
+    Binds to 0.0.0.0 so any device on your network can reach it.
+    Waits for Ollama to become available before starting.
+    """
+    import logging
+    import time
+    from pathlib import Path
+
+    config = ctx.obj["config"]
+    web_cfg = config["interfaces"]["web"]
+    bind_host = host or web_cfg.get("host", "0.0.0.0")
+    bind_port = port or web_cfg.get("port", 7860)
+
+    # Set up file logging
+    log_path = Path(config.get("log_file", "~/.sol/sol.log")).expanduser()
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        filename=str(log_path),
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+    )
+    log = logging.getLogger("sol")
+
+    # Wait for Ollama to be ready (handles boot race condition)
+    if config["llm"]["backend"] == "ollama":
+        console.print("[cyan]Waiting for Ollama...[/cyan]")
+        for attempt in range(30):
+            try:
+                from sol.llm.ollama_backend import OllamaBackend
+                backend = OllamaBackend(config)
+                if backend.is_available():
+                    console.print("[green]Ollama connected.[/green]")
+                    log.info("Ollama connected")
+                    break
+            except Exception:
+                pass
+            time.sleep(2)
+        else:
+            console.print("[red]Ollama not available after 60s. Starting anyway — it may connect later.[/red]")
+            log.warning("Ollama not available at startup")
+
+    _, _, _, mirror, interviewer = _init_core(config)
+
+    console.print(f"[bold cyan]Sol serving on http://{bind_host}:{bind_port}[/bold cyan]")
+    console.print("[dim]Access from any device on your network[/dim]")
+    log.info(f"Sol serving on {bind_host}:{bind_port}")
+
+    from sol.interfaces.web import launch_web
+    launch_web(mirror, interviewer, config, host=bind_host, port=bind_port)
+
+
+@cli.command()
 @click.pass_context
 def voice(ctx):
     """Start a voice conversation with Sol."""

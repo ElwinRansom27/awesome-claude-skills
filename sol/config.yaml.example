@@ -60,12 +60,16 @@ interview:
     - decision_making
     - worldview
 
+# Logging (used by `sol serve`)
+log_file: ~/.sol/sol.log
+
 # Interfaces
 interfaces:
   cli:
     enabled: true
   web:
     enabled: false
+    host: 0.0.0.0              # 0.0.0.0 = accessible from LAN, 127.0.0.1 = local only
     port: 7860
     share: false
   voice:

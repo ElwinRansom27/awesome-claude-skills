@@ -4,7 +4,13 @@ from sol.agents.mirror import MirrorSoul
 from sol.agents.interviewer import Interviewer
 
 
-def launch_web(mirror: MirrorSoul, interviewer: Interviewer, config: dict) -> None:
+def launch_web(
+    mirror: MirrorSoul,
+    interviewer: Interviewer,
+    config: dict,
+    host: str | None = None,
+    port: int | None = None,
+) -> None:
     """Launch the Gradio web interface."""
     try:
         import gradio as gr
@@ -12,6 +18,8 @@ def launch_web(mirror: MirrorSoul, interviewer: Interviewer, config: dict) -> No
         raise ImportError("Web interface requires gradio. Install with: pip install 'sol[web]'")
 
     web_cfg = config["interfaces"]["web"]
+    server_host = host or web_cfg.get("host", "127.0.0.1")
+    server_port = port or web_cfg.get("port", 7860)
 
     def chat_fn(message: str, history: list) -> str:
         return mirror.respond(message)
@@ -56,6 +64,7 @@ def launch_web(mirror: MirrorSoul, interviewer: Interviewer, config: dict) -> No
                 gr.Button("Refresh").click(fn=get_profile, outputs=profile_display)
 
     app.launch(
-        server_port=web_cfg.get("port", 7860),
+        server_name=server_host,
+        server_port=server_port,
         share=web_cfg.get("share", False),
     )

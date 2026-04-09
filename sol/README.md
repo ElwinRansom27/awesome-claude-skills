@@ -28,12 +28,56 @@ A free, local-first application that builds a digital reflection of you from you
 └─────────────────────────────────────────────────┘
 ```
 
-## Quick Start
+## Quick Start (Windows Mini PC)
+
+The easiest way to run Sol as an always-on service on a Windows mini PC:
+
+### 1. Prerequisites
+
+- [Python 3.10+](https://python.org/downloads) (check "Add to PATH" during install)
+- [Ollama for Windows](https://ollama.com/download/windows)
+
+### 2. Automated Setup
+
+```powershell
+# Open PowerShell as Administrator, navigate to the sol folder
+.\setup-windows.ps1
+```
+
+This checks prerequisites, installs Sol, pulls the LLM model, and creates your config.
+
+### 3. Add Your Journals
+
+Drop journal files (`.txt`, `.md`, `.json`, `.pdf`) into `C:\Users\YourName\journals\`, then:
+
+```powershell
+sol ingest
+```
+
+### 4. Run Sol
+
+```powershell
+sol serve
+```
+
+Open `http://localhost:7860` in any browser — or from your phone/laptop use `http://<mini-pc-ip>:7860`.
+
+### 5. Auto-Start on Boot
+
+```powershell
+# Run as Administrator
+.\install-service.ps1
+```
+
+Sol will now start automatically on login and restart if it crashes.
+
+---
+
+## Quick Start (Linux / macOS)
 
 ### 1. Install
 
 ```bash
-# Clone and install
 cd sol
 pip install -e .
 
@@ -51,7 +95,7 @@ ollama pull llama3.2
 ### 3. Configure
 
 ```bash
-cp config.yaml.example config.yaml
+cp config.yaml.example ~/.sol/config.yaml
 # Edit config.yaml — set your journals directory
 ```
 
@@ -65,7 +109,8 @@ sol ingest
 ### 5. Talk to Your Mirror Soul
 
 ```bash
-sol chat
+sol chat       # CLI
+sol serve      # Always-on web service (accessible from LAN)
 ```
 
 ## Commands
@@ -73,10 +118,11 @@ sol chat
 | Command | Description |
 |---------|-------------|
 | `sol chat` | Start a conversation with your mirror soul |
+| `sol serve` | **Always-on web service** — binds to LAN, auto-reconnects to Ollama |
 | `sol ingest` | Ingest journal entries into Sol's memory |
 | `sol interview` | Run an interview session to build your profile |
 | `sol profile` | View or rebuild your personality profile |
-| `sol web` | Launch the Gradio web interface |
+| `sol web` | Launch the Gradio web interface (localhost only) |
 | `sol voice` | Start a voice conversation (requires mic + speakers) |
 | `sol imessage` | Start the iMessage bridge (macOS only) |
 | `sol status` | Check Sol's status and health |
