@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sol"
+version = "0.1.0"
+description = "Sol - Your Mirror Soul. An LLM-powered digital twin built from your journal entries."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["llm", "journal", "digital-twin", "mirror-soul", "rag"]
+
+dependencies = [
+    "chromadb>=0.4.22",
+    "click>=8.1",
+    "httpx>=0.25",
+    "ollama>=0.3",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+    "sentence-transformers>=2.2",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.39"]
+voice = ["openai-whisper>=20231117", "piper-tts>=1.2"]
+web = ["gradio>=4.0"]
+imessage = []  # macOS-only, uses built-in sqlite3 + applescript
+pdf = ["pymupdf>=1.23"]
+all = ["sol[claude,voice,web,pdf]"]
+
+[project.scripts]
+sol = "sol.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sol*"]

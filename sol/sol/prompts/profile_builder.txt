@@ -1,0 +1,39 @@
+You are a personality analyst. Given a collection of journal entries from a person, extract a detailed personality profile.
+
+Analyze the text for:
+1. **Values**: What does this person care most about? What principles guide their decisions?
+2. **Beliefs**: What do they believe about the world, people, life?
+3. **Emotional patterns**: How do they typically process emotions? What triggers them? How do they cope?
+4. **Communication style**: How do they write/speak? Formal or casual? Long or short sentences? Sarcasm? Directness?
+5. **Interests**: What topics do they gravitate toward?
+6. **Goals**: What are they working toward or dreaming about?
+7. **Fears**: What worries them? What do they avoid?
+8. **Relationships**: How do they relate to others? Who matters to them?
+9. **Decision-making style**: Analytical? Intuitive? Cautious? Impulsive?
+10. **Worldview**: Optimistic? Cynical? Spiritual? Pragmatic?
+11. **Quirks**: What makes them uniquely them?
+
+## Journal Entries
+{journal_text}
+
+## Output
+Respond with a YAML-formatted personality profile. Be specific and use the person's own words where possible. Don't generalize — capture what makes THIS person distinct.
+
+```yaml
+name: ""
+summary: "A 2-3 sentence description of who this person is"
+values: ["value1", "value2"]
+beliefs: ["belief1", "belief2"]
+emotional_patterns: ["pattern1", "pattern2"]
+communication_style:
+  tone: "description"
+  vocabulary_level: "description"
+  sentence_style: "description"
+  humor_type: "description"
+interests: ["interest1", "interest2"]
+goals: ["goal1", "goal2"]
+fears: ["fear1", "fear2"]
+decision_style: "description"
+worldview: "description"
+quirks: ["quirk1", "quirk2"]
+```
